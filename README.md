@@ -136,6 +136,37 @@ This is a full-featured todo application built with modern web technologies. The
    python migrate_chat.py
    ```
 
+### Phase 4 Setup (Local Kubernetes Deployment)
+
+1. **Prerequisites**: Ensure `minikube`, `kubectl`, and `helm` are installed.
+2. **Start Minikube**:
+   ```bash
+   minikube start --driver=docker
+   ```
+3. **Build Images**:
+   ```bash
+   eval $(minikube docker-env)
+   docker build -t todo-backend:latest ./backend
+   docker build -t todo-frontend:latest ./frontend
+   ```
+4. **Deploy**:
+   ```bash
+   # Create secrets first
+   kubectl create secret generic todo-secrets \
+     --from-literal=DATABASE_URL="your_db_url" \
+     --from-literal=COHERE_API_KEY="your_api_key" \
+     --from-literal=JWT_SECRET="your_jwt_secret"
+
+   # Install charts
+   helm install todo-backend ./helm/todo-backend
+   helm install todo-frontend ./helm/todo-frontend
+   ```
+5. **Access**:
+   ```bash
+   minikube service todo-frontend
+   ```
+
+
 ## Project Structure
 
 ```
@@ -233,4 +264,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## Support
 
-If you encounter any issues or have questions, please file an issue in the GitHub repository.
+If you encounter any issues or have questions, please file an issue in the GitHub repository."# todoss-app" 
